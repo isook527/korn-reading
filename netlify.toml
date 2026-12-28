@@ -1,4 +1,5 @@
 [build]
+  command = "sh build-reader.sh"
   publish = "netlify-public"
 
 [[headers]]
