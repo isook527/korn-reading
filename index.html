@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="换个脑子">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%231C1B19'/%3E%3Ctext x='64' y='82' font-size='64' text-anchor='middle' fill='%23FAF8F4' font-family='serif'%3E脑%3C/text%3E%3C/svg%3E">
+<title>换个脑子 · 中文精选阅读库</title>
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --surface: #FFFFFF;
+    --surface-subtle: #F3EFE8;
+    --ink: #1C1B19;
+    --ink-secondary: #5A554E;
+    --ink-muted: #766F66;
+    --border: #E6E0D5;
+    --accent: #9A5B25;
+    --accent-soft: #F6ECE1;
+    --cat-a-bg: #F6ECE1;
+    --cat-a-fg: #874C1B;
+    --cat-b-bg: #EAF1EE;
+    --cat-b-fg: #245746;
+    --cat-c-bg: #EAEFF7;
+    --cat-c-fg: #23497D;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(28,27,25,0.05), 0 1px 2px rgba(28,27,25,0.03);
+    --shadow-md: 0 10px 30px rgba(28,27,25,0.08);
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.65;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .brand-kicker {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .hero-sub {
+    color: var(--ink-secondary);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .stats-pill {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--ink-secondary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+  .stats-pill strong { color: var(--ink); font-weight: 600; }
+
+  /* Primary Tabs */
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .tabs {
+    display: inline-flex;
+    background: var(--surface-subtle);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    gap: 4px;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+  }
+  .tab-btn:focus-visible, .chip:focus-visible, .card:focus-visible, .close-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1 1 220px;
+    max-width: 320px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .search-box input::placeholder { color: var(--ink-muted); }
+
+  /* Filter Chips */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    text-align: left;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: #D2C8B8;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-A { background: var(--cat-a-bg); color: var(--cat-a-fg); }
+  .badge-B { background: var(--cat-b-bg); color: var(--cat-b-fg); }
+  .badge-C { background: var(--cat-c-bg); color: var(--cat-c-fg); }
+  .card-date { font-size: 12px; color: var(--ink-muted); }
+  .card h2 {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .card-author {
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .card-summary {
+    font-size: 14px;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--surface-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .read-cta { color: var(--accent); font-weight: 600; }
+
+  /* Models & Sources views */
+  .model-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .model-id { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; }
+  .model-card h3 { font-family: var(--font-serif); font-size: 17px; line-height: 1.35; }
+  .model-card p { font-size: 14px; color: var(--ink-secondary); }
+  .model-src { font-size: 12px; color: var(--ink-muted); margin-top: auto; padding-top: 8px; border-top: 1px solid var(--surface-subtle); }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 620px; }
+  th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--surface-subtle); font-size: 14px; }
+  th { background: var(--surface-subtle); color: var(--ink-secondary); font-weight: 600; font-size: 13px; }
+  td a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  td a:hover { text-decoration: underline; }
+
+  /* Reading Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 27, 25, 0.52);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+  }
+  .modal-header {
+    padding: 20px 26px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    background: var(--bg);
+  }
+  .modal-title {
+    font-family: var(--font-serif);
+    font-size: clamp(20px, 3vw, 25px);
+    line-height: 1.35;
+    margin-top: 8px;
+  }
+  .modal-meta {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+  .close-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+  }
+  .modal-body {
+    padding: 24px 26px 32px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .editor-note {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 14px 16px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .editor-note strong { color: var(--accent); display: block; font-size: 12px; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .section-h {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .points {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--ink-secondary);
+  }
+  .points li strong { color: var(--ink); }
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+  .btn-secondary {
+    background: var(--surface-subtle);
+    color: var(--ink);
+  }
+  .hidden { display: none !important; }
+  .empty { text-align: center; padding: 48px 16px; color: var(--ink-muted); }
+
+
+  /* Comic Storyboards */
+  .comic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: var(--shadow-sm);
+  }
+  .comic-card h3 { font-family: var(--font-serif); font-size: 16.5px; line-height: 1.35; }
+  .comic-card p { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.55; }
+  .comic-copy-btn {
+    margin-top: auto;
+    align-self: flex-start;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .comic-copy-btn:hover { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+  .comic-box {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .comic-box-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .comic-box-head span { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .comic-box-head small { font-size: 12px; color: var(--ink-muted); }
+  .comic-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .comic-select {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+  }
+  .comic-btn {
+    border: none;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .comic-btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .comic-desc-preview {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+
+  .comic-thumb-wrap {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: var(--surface-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    cursor: zoom-in;
+  }
+  .comic-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.2s ease;
+  }
+  .comic-thumb-wrap:hover .comic-thumb { transform: scale(1.02); }
+  .comic-preview-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .comic-mini-thumb {
+    width: 92px;
+    height: 122px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: zoom-in;
+    flex-shrink: 0;
+  }
+  .lightbox-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 17, 15, 0.78);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 200;
+  }
+  .lightbox-backdrop.open { display: flex; }
+  .lightbox-card {
+    background: var(--surface);
+    border-radius: 18px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 92vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+  }
+  .lightbox-img-wrap {
+    background: #141413;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-height: 68vh;
+    overflow: auto;
+  }
+  .lightbox-img-wrap img {
+    max-width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    display: block;
+  }
+  .lightbox-foot {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lightbox-foot-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .lightbox-foot h3 { font-family: var(--font-serif); font-size: 17px; }
+  .lightbox-foot p { font-size: 13px; color: var(--ink-secondary); line-height: 1.5; }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 14px 48px; }
+    .grid { grid-template-columns: 1fr; gap: 14px; }
+    .search-box { max-width: 100%; }
+    .modal-backdrop { padding: 10px; }
+    .modal-header, .modal-body { padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="brand-kicker">换个脑子 · KORN CURATED READING LIBRARY</div>
+      <h1>换个脑子中文阅读库</h1>
+      <p class="hero-sub">只留一手干货与清醒框架，跳过二手水文。点开任意卡片即刻读中文精华。</p>
+    </div>
+    <div class="stats-pill">
+      <span>精选文章 <strong>21</strong></span>
+      <span>·</span>
+      <span>思维模型 <strong>12</strong></span>
+      <span>·</span>
+      <span>一手信源 <strong>18</strong></span>
+      <span>·</span>
+      <span>漫画分镜 <strong>71</strong></span>
+      <span>·</span>
+      <span>更新至 <strong>2026-12-28</strong></span>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="阅读库导航">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="articles">精选长文库 (21)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="models">思维模型原则 (12)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="sources">一手优质信源 (18)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="comics">漫画分镜库 (71)</button>
+    </div>
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="搜索标题、作者、模型或关键词…" aria-label="搜索阅读库">
+    </div>
+  </nav>
+
+  <section id="panel-articles">
+    <div class="filters" role="group" aria-label="按合集筛选">
+      <button class="chip active" data-cat="ALL">全部 (21)</button>
+      <button class="chip" data-cat="A">A 商业决策与搞钱 (8)</button>
+      <button class="chip" data-cat="B">B 成年人清醒社会化 (3)</button>
+      <button class="chip" data-cat="C">C 普通人AI工具箱 (10)</button>
+    </div>
+    <div id="articleGrid" class="grid"></div>
+  </section>
+
+  <section id="panel-models" class="hidden">
+    <div id="modelGrid" class="grid"></div>
+  </section>
+
+  <section id="panel-comics" class="hidden">
+    <p style="font-size:13px;color:var(--ink-muted);margin-bottom:14px;">收录 71 种漫画分镜（SB-001 至 SB-071，开源致谢 yang0/handraw-style）。可一键复制单条分镜提示词，或点开任意文章在底部直接合成“单篇漫画分镜提示词”。</p>
+    <div id="comicGrid" class="grid"></div>
+  </section>
+
+  <section id="panel-sources" class="hidden">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>信源 / 仓库</th>
+            <th>分类</th>
+            <th>核心领域与价值</th>
+            <th>官方入口</th>
+          </tr>
+        </thead>
+        <tbody id="sourceBody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- Reading Modal -->
+<div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <span id="modalBadge" class="badge"></span>
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <div id="modalMeta" class="modal-meta"></div>
+      </div>
+      <button id="closeModal" class="close-btn" aria-label="关闭阅读窗口">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="editor-note">
+        <strong>编者推荐语</strong>
+        <span id="modalRecommend"></span>
+      </div>
+      <div>
+        <div class="section-h">核心中文精译与拆解</div>
+        <ul id="modalPoints" class="points"></ul>
+      </div>
+      <div>
+        <div class="section-h">落地行动建议</div>
+        <p id="modalAction" style="color: var(--ink-secondary);"></p>
+      </div>
+      <div class="comic-box">
+        <div class="comic-box-head">
+          <span>单篇生成漫画分镜（71 种可选）</span>
+          <small>可粘贴到 NotebookLM 自定义指令 / Gemini 直接出图</small>
+        </div>
+        <div class="comic-controls">
+          <select id="modalComicSelect" class="comic-select" aria-label="选择漫画分镜风格"></select>
+          <button id="randomComicBtn" type="button" class="comic-btn secondary">随机选一种</button>
+          <button id="copyArticleComicBtn" type="button" class="comic-btn">一键复制单篇漫画提示词</button>
+        </div>
+        <div class="comic-preview-row">
+          <img id="modalComicThumb" class="comic-mini-thumb" src="assets/comic-storyboards/SB-001.webp" alt="漫画分镜预览" title="点击查看大图">
+          <div id="modalComicDesc" class="comic-desc-preview"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a id="modalUrl" class="btn-link" href="#" target="_blank" rel="noopener">查看原始一手出处 ↗</a>
+        <span id="modalIssue" class="btn-link btn-secondary" style="cursor:default;"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Comic Lightbox -->
+<div id="comicLightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lightbox-card">
+    <div class="lightbox-img-wrap">
+      <img id="lbImg" src="" alt="漫画分镜大图预览">
+    </div>
+    <div class="lightbox-foot">
+      <div class="lightbox-foot-top">
+        <h3 id="lbTitle"></h3>
+        <button id="lbClose" class="close-btn" aria-label="关闭大图预览">×</button>
+      </div>
+      <p id="lbDesc"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+        <button id="lbCopyBtn" type="button" class="comic-btn">复制分镜提示词</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ARTICLES = [
+  {
+    id: "a1", cat: "A", catName: "A 商业决策与搞钱", date: "2026-12-28", issue: "第07期双语PDF",
+    title: "AI黄金时代五启示：别只造奇迹，要让当下的人握住主体性",
+    author: "Satya Nadella（微软 CEO）", metrics: "8,049 赞 · 12,431 收藏",
+    url: "https://x.com/satyanadella/status/2137211713187713495",
+    recommend: "纳德拉借文艺复兴史提醒所有决策者：后人眼中的黄金时代，对亲历者往往充满动荡。真正决定红利归谁的，不是模型跑分，而是你能否把智能嵌进工作流。",
+    points: [
+      "<strong>缩短从发明到落地的滞后期：</strong>古腾堡印刷术等了几十年靠书展和商船才爆发；AI 时代渠道（云/手机/电脑）已在手，真正的瓶颈是重塑工作流与组织方式（双前沿框架）。",
+      "<strong>用真实结果衡量，而非跑分：</strong>切萨雷·博尔吉亚读遍西塞罗却依然残暴；只砸钱堆算力不会自动带来好社会，必须盯住真实问题。",
+      "<strong>把控制权留在人类手里：</strong>像警惕文艺复兴雇佣兵一样，把 AI 智能体当作“内部风险”隔离权限，保留人类可读审计日志与紧急刹车。",
+      "<strong>建立会学习的机构：</strong>效仿英国皇家学会“不轻信任何权威（Nullius in verba）”，靠真实事故复盘和实验迭代治理。",
+      "<strong>跨界协作：</strong>在危机倒逼之前先建立行业与跨国风险沟通机制。"
+    ],
+    action: "检视你正在用的 AI 工具：你是停留在“惊叹模型跑分”的第一前沿，还是已经把 AI 嵌进每日固定工作流、拿回时间主体性的第二前沿？"
+  },
+  {
+    id: "a2", cat: "A", catName: "A 商业决策与搞钱", date: "2026-12-28", issue: "第07期导览卡",
+    title: "可自建开源软件总清单：把隐形订阅费砍掉一半",
+    author: "awesome-selfhosted 开源社区", metrics: "350,595 Stars · CC BY-SA 3.0",
+    url: "https://github.com/awesome-selfhosted/awesome-selfhosted",
+    recommend: "网盘、相册、笔记、密码管理、记账、预约系统各交一份月费，一年就是几千块。这份 35 万星清单把所有免费开源自建替代品一次列齐。",
+    points: [
+      "<strong>日常订阅替代：</strong>覆盖网盘同步、相册备份、笔记软件、密码管理、RSS 阅读、书签与在线文档。",
+      "<strong>小生意刚需：</strong>涵盖独立电商、CRM 客户管理、预约排期、财务记账、网站统计与短链服务。",
+      "<strong>避坑指南：</strong>挑项目先看 Anti-features（是否含闭源/追踪组件）与最近更新日期，别装停更三年的项目。"
+    ],
+    action: "先列一张自己的月度软件订阅清单，只挑最贵且稳定的 1–2 项（如网盘或相册）评估是否值得自建，别为了省小钱陷入维护黑洞。"
+  },
+  {
+    id: "a3", cat: "A", catName: "A 商业决策与搞钱", date: "2026-12-27", issue: "第06期双语PDF",
+    title: "2027年最赚钱的一人AI商业：注意力+个人品牌+创意总监",
+    author: "Dan Koe（@thedankoe）", metrics: "14,954 赞 · 36,263 收藏",
+    url: "https://x.com/thedankoe/status/2117664712532123680",
+    recommend: "3.6 万收藏级长文：当 AI 让执行成本趋近于零，普通人最值钱的技能只剩“捕获注意力并建立信任世界”，要么服务自己，要么替忙到没空做内容的创始人当一人创意团队。",
+    points: [
+      "<strong>三种角色决定命运：</strong>未来你要么成为创作者，要么花钱请创作者，要么替创作者打工。",
+      "<strong>一人创意团队三合一：</strong>品牌策略师（守住定位与信任）+ 内容策略师（研究爆款结构与留存）+ AI 辅助执笔。",
+      "<strong>打造不可替代的个人品牌：</strong>通过深度访谈提炼你的“思想签名”（帮谁、反什么、核心支柱），再结合近 6–12 个月爆款数据画出内容地图。",
+      "<strong>无许可学徒获客法：</strong>别发冷冰冰的推销私信，先直接替目标客户写好 10 篇贴合其口吻的高质量稿件递上门。"
+    ],
+    action: "用 30 分钟写下你的“思想签名”三问：你最想帮谁？你反对行业里哪个常见错误观念？你能连续讲三小时不腻的 3 个主题是什么？"
+  },
+  {
+    id: "a4", cat: "A", catName: "A 商业决策与搞钱", date: "2026-12-26", issue: "第05期导览卡",
+    title: "免费云服务与SaaS清单：一个人做小生意先别交月费",
+    author: "ripienaar/free-for-dev", metrics: "146,500 Stars · 社区维护",
+    url: "https://github.com/ripienaar/free-for-dev",
+    recommend: "起步验证阶段最怕还没赚到第一块钱就先交一堆固定月费。这份 14.6 万星清单覆盖 40 多个免费层基础设施与开发服务。",
+    points: [
+      "<strong>按需查找：</strong>做展示页查 Web Hosting，收客户表单查 Forms，发通知查 Email，接模型查 Generative AI。",
+      "<strong>先验证再付费：</strong>用免费层跑通最小闭环，确认有人愿意买单后再升级。",
+      "<strong>免费层三大坑：</strong>额度用完自动扣费（务必设消费上限）、免费子域名不归自己、数据必须随时可导出。"
+    ],
+    action: "启动任何副业或小工具前，先在这里核对托管、表单与邮件的免费额度，把前期固定成本压到接近零。"
+  },
+  {
+    id: "a5", cat: "A", catName: "A 商业决策与搞钱", date: "2026-12-25", issue: "第04期双语PDF",
+    title: "清晨1小时深度工作法：用无许可杠杆打破“越忙越穷”",
+    author: "Dan Koe（@thedankoe）", metrics: "13,095 赞 · 26,354 收藏",
+    url: "https://x.com/thedankoe/status/2125643815122002300",
+    recommend: "收藏数达点赞数两倍：既然你能每天花 8 小时替别人实现梦想，就能在头脑最清醒的清晨抽出 1 小时，用代码和媒体为自己搭建睡后也能运转的杠杆。",
+    points: [
+      "<strong>忙碌曾是低地位的标志：</strong>历史上只有奴隶和劳工才从早忙到晚；AI 时代，留出思考与创造的“不忙时间”将重新成为高价值象征。",
+      "<strong>打工只是近 200 年的工业实验：</strong>全职雇员思维会把你驯化成“按小时换钱”的反杠杆脑；而代码与内容是零边际成本的复利杠杆。",
+      "<strong>1-1-1-1 极简法则：</strong>每天固定清晨 1 小时、死磕 1 个高杠杆项目、瞄准 1 个长期愿景、坚持 1 年（累计 365 小时足以重塑人生）。"
+    ],
+    action: "明天起床打开手机前，先留出 60 分钟：没有产品就先造最小产品，有了产品就写能带来精准流量的内容。"
+  },
+  {
+    id: "a6", cat: "A", catName: "A 商业决策与搞钱", date: "2026-12-25", issue: "第04期双语PDF",
+    title: "OpenAI 提出联邦 AI 监管机构与超级智能上限五原则",
+    author: "Sam Altman（OpenAI CEO）", metrics: "51,333 赞 · 23,235 收藏",
+    url: "https://x.com/sama/status/2135841878721589325",
+    recommend: "Altman 罕见公开表态模型已在多项关键维度超越人类、OpenAI 已主动放缓迭代节奏，并给出 2027 年 AI 监管走向的五项核心风向标。",
+    points: [
+      "<strong>只盯头部前沿：</strong>监管应聚焦少数可能造成灾难性风险的最前沿模型，避免一刀切扼杀中小创新。",
+      "<strong>能力阈值 + 安全论证：</strong>跨越特定智能阈值前必须提交客观中立的安全案例与数据中心安全审查。",
+      "<strong>相对人类智能设限：</strong>未来可能需要限制 AI 相对人类的智能领先幅度，确保人类掌握主导权。",
+      "<strong>统一联邦框架与国际标准：</strong>反对各州割裂立法，呼吁建立类似航空安全级别的跨国标准。"
+    ],
+    action: "在规划 2027 年 AI 业务时，把合规边界、数据隐私与人工可控审核提前做成产品卖点，而不是事后补丁。"
+  },
+  {
+    id: "a7", cat: "A", catName: "A 商业决策与搞钱", date: "2026-12-23", issue: "第02期双语PDF",
+    title: "我们正在进入软件奇点：造软件比写计划还快",
+    author: "Boris Cherny（Claude Code 创始人）", metrics: "9,116 赞 · 12,184 收藏",
+    url: "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+    recommend: "Claude Code 之父用亲身数据宣告编程第三时代到来：当 1 个工程师的产出等于过去 10–100 人，半年路线图彻底失效，真正的护城河变成问题定义与想象力。",
+    points: [
+      "<strong>编程三时代：</strong>机器码/汇编（1948–1957）→ 高级语言（1957–2024）→ 自然语言提示 AI（2024 至今），摩擦成本再降一个数量级。",
+      "<strong>单兵吞噬大团队：</strong>AI 独立完成任务时长从 2025 年 3 月的 50 分钟飙升至 30–40 小时，1–2 人小团队已能造出浏览器和操作系统。",
+      "<strong>路线图坍缩：</strong>从 6 个月路线图缩短到放弃长期规划，改为“定目标 + 快速验证迭代”。"
+    ],
+    action: "不要再花三周写厚重的需求文档：把问题定义清楚，当天做出可运行原型拿去验证假设。"
+  },
+  {
+    id: "a8", cat: "A", catName: "A 商业决策与搞钱", date: "2026-12-22", issue: "第01期双语PDF",
+    title: "2027年AI十倍加速：理解差距、部署差距与“更快放弃”",
+    author: "Elad Gil（顶级硅谷投资人）", metrics: "79,552 赞 · 185,378 收藏",
+    url: "https://x.com/eladgil/status/2133665154470683001",
+    recommend: "18.5 万收藏的年度必读趋势长文：把 AI 时代的时间错位（99% 活在两年前、1% 活在今天、0.0001% 活在未来）与创业生死线讲得极其锋利。",
+    points: [
+      "<strong>两大套利差距：</strong>模型能力指数增长，但大众认知（理解差距）和企业落地（部署差距）仍是线性的。",
+      "<strong>指数估值 vs 线性估值：</strong>市场崩盘往往源于“给线性公司付了指数级价格”。",
+      "<strong>AI 时代要更快放弃：</strong>市场极度开放、工具极强，如果一个方向没有迅速起量，说明方向不对，立刻切换别死磕。",
+      "<strong>默认多智能体协作（Swarms）：</strong>从“带一个实习生”进化为随时拉起一整支虚拟部门，同时网络安全防御需求将爆发。"
+    ],
+    action: "每季度复盘手头项目：如果投入高杠杆 AI 工具后依然增长平平，果断止损切换，不要沉迷“苦熬终会成功”的旧叙事。"
+  },
+  {
+    id: "b1", cat: "B", catName: "B 成年人清醒社会化", date: "2026-12-24", issue: "第03期双语PDF",
+    title: "高质量 1:1 职场沟通：把议程主导权还给对方",
+    author: "Dave Kline（前桥水基金高管）", metrics: "806 赞 · 3,148 收藏",
+    url: "https://x.com/dklineii/status/2048050747531518182",
+    recommend: "前桥水高管拆解为什么 80% 的 1:1 都开成了无聊的进度汇报会，并给出一套可直接喂给 AI 的 8 问看板与提问模板。",
+    points: [
+      "<strong>反转主导权：</strong>让对方提前填好 8 问看板（状态、聚焦点、目标进度、成败复盘、成长点、人际热力图），你听 90%、说 10%。",
+      "<strong>用提问代替直接给答案：</strong>谁提出方案，谁才会真正对执行负责。常问“如果这是你的公司你会怎么做？”",
+      "<strong>七大毁掉 1:1 的雷区：</strong>随意取消会议、老板独白超 70%、跳过真诚状态关心、只定承诺从不复盘、连续两周解同一个卡点。"
+    ],
+    action: "下次和上级或核心搭档一对一沟通前，提前发一份 5 分钟能看完的 1 页进展/卡点看板，把面对面时间全部留给深度决策。"
+  },
+  {
+    id: "b2", cat: "B", catName: "B 成年人清醒社会化", date: "2026-12-22", issue: "第01期双语PDF",
+    title: "我30岁了：如果你在20多岁感到迷茫，请读这封信",
+    author: "Dan Koe（@thedankoe）", metrics: "34,614 赞 · 73,646 收藏",
+    url: "https://x.com/thedankoe/status/2132159151375876178",
+    recommend: "7.3 万收藏的人生清醒指南：用心理学家 Marcia 身份四象限 + 契克森米哈赖心流理论，彻底治好“刷完 100 个教程还是不敢动手”的内耗。",
+    points: [
+      "<strong>迷茫的本质（身份四象限）：</strong>扩散（不试也不选）、早闭（没试过就听父母/社会安排）、延缓（只看教程不承诺）——唯有“先造一个东西再边做边学”能进入获得态。",
+      "<strong>心流是对抗精神内耗的解药：</strong>大脑闲着就会自动扫描威胁产生焦虑；工作太难会焦虑，太重复会麻木，唯有亲手建造项目能自己调节难度曲线。",
+      "<strong>人类双驱动四原型：</strong>看客（躺平消费）、螺丝钉（只整合不独特）、隐士（只独特不连接）、建造者（既独特又服务他人）。",
+      "<strong>30 分钟笔记本自检：</strong>写清品牌（为什么选你）、内容（谁会认识你）、产品（能帮他们往前迈一步的最小东西）。"
+    ],
+    action: "别再问“我该学什么技能”，今晚选一个能帮“两年前的自己”解决痛点的最小作品，直接开工。"
+  },
+  {
+    id: "b3", cat: "B", catName: "B 成年人清醒社会化", date: "2026-12-22", issue: "第01期导览卡",
+    title: "定律、原则、思维模型与认知偏差公共清单",
+    author: "lukasz-madon/awesome-concepts", metrics: "648 Stars · CC0-1.0 公共领域",
+    url: "https://github.com/lukasz-madon/awesome-concepts",
+    recommend: "CC0 公共领域零版权风险清单，收录破窗效应、古德哈特定律、汉隆剃刀、奥卡姆剃刀、帕金森定律、幸存者偏差等经典清醒概念。",
+    points: [
+      "<strong>五大模块：</strong>定律（Laws）、原则（Principles）、思维模型、认知偏差与常见逻辑谬误。",
+      "<strong>B 轨选题金矿：</strong>几乎每条定律都能外化成一个具象生活场景，适合拆解成日常决策自查卡。",
+      "<strong>使用提醒：</strong>引用具体心理学实验前须回溯原始论文核验，不把二手词条当科学定论。"
+    ],
+    action: "每周挑 1 条认知偏差对照自己刚做的决定复盘，把“知道概念”变成“避免踩坑的反射动作”。"
+  },
+  {
+    id: "c1", cat: "C", catName: "C 普通人AI工具箱", date: "2026-12-28", issue: "第07期双语PDF",
+    title: "软件正在变成“即说即有、用完即弃”的个人瞬时软件",
+    author: "Pieter Levels（@levelsio）", metrics: "2,733 赞 · 1,921 收藏",
+    url: "https://x.com/levelsio/status/2137130869139931146",
+    recommend: "顶级独立开发者一针见血点破软件终局：当每个人都能一句话秒生专属工具，普通通用软件会被 AI 吞噬，唯三守得住的护城河是网络效应、分发渠道与资本。",
+    points: [
+      "<strong>范式翻转：</strong>从“少数人开发、万人复用”转向“谁需要谁开口，秒级生成、用完即弃”。",
+      "<strong>主动生成时代：</strong>未来 AI 智能体会 24 小时预判你的需求，提前把顺手小工具造好。",
+      "<strong>唯三护城河：</strong>网络效应（人与人的连接）、分发渠道（流量与信任）与资本。"
+    ],
+    action: "如果你在做产品或自媒体，把精力重心从“堆砌通用小功能”转向“积累真实受众分发渠道与社区关系”。"
+  },
+  {
+    id: "c2", cat: "C", catName: "C 普通人AI工具箱", date: "2026-12-27", issue: "第06期双语PDF",
+    title: "把更大、更复杂的任务放心交给 Claude Code 的 12 条实战技巧",
+    author: "Addy Osmani（Google Chrome 工程负责人）", metrics: "2,838 赞 · 6,818 收藏",
+    url: "https://x.com/addyosmani/status/2136723307953262903",
+    recommend: "Google Chrome 工程负责人亲测 12 招，每条都附可直接复制的提示词：从教 AI 自己启动并验证程序，到双智能体对抗挑刺，让你放心合上电脑去散步。",
+    points: [
+      "<strong>闭环自检（第 1、6 招）：</strong>把启动和验收步骤写成 `verify` Skill，配 Stop Hook 让测试失败时自动打回返工。",
+      "<strong>把目标提一级（第 2、3 招）：</strong>别让它“修这一个报错”，直接给可量化终局目标（如导出耗时压到 100ms 以内），把步骤留给 AI。",
+      "<strong>先采访再开工 + 双 Agent 互查（第 4、5 招）：</strong>大活前先让 AI 逐个提问排雷；关键代码派第二个全新子智能体专门尝试推翻第一个的结论。",
+      "<strong>纠正两次就写进规则（第 7、12 招）：</strong>保持 `CLAUDE.md` 精简在 200 行内；审查前先问“哪处改动最难回滚、你没测什么”。"
+    ],
+    action: "下次派给 AI 复杂任务前，加上一句：“动手前先看现有文件，逐个问我最影响方案设计的 3 个问题，并给出你的默认推荐。”"
+  },
+  {
+    id: "c3", cat: "C", catName: "C 普通人AI工具箱", date: "2026-12-27", issue: "第06期导览卡",
+    title: "免费公共 API 总目录：零成本给 AI 小工具接上真实世界数据",
+    author: "public-apis 开源社区", metrics: "446,367 Stars · MIT",
+    url: "https://github.com/public-apis/public-apis",
+    recommend: "44.6 万星总表：天气、汇率、新闻、地理编码、词典、音乐、开源数据一网打尽，按 Auth=No 筛选可零注册直接调通。",
+    points: [
+      "<strong>按场景反向检索：</strong>记账工具查 Finance/Currency，旅行助手查 Weather/Geocoding，内容工具查 Books/News/Art。",
+      "<strong>四列核心标注：</strong>鉴权方式（No/apiKey/OAuth）、HTTPS、CORS 与官方文档链接。",
+      "<strong>合规提醒：</strong>MIT 仅覆盖清单本身，每个第三方 API 的免费额度与商用条款需单独核对。"
+    ],
+    action: "搭配 `free-for-dev` 免费托管层使用，周末 2 小时就能零月费做出一个接真实数据的实用小工具。"
+  },
+  {
+    id: "c4", cat: "C", catName: "C 普通人AI工具箱", date: "2026-12-26", issue: "第05期双语PDF",
+    title: "Claude Code 创始人亲述：我今天用 AI 编程的 12 条工作流",
+    author: "Boris Cherny（@bcherny）", metrics: "81,514 赞 · 167,859 收藏",
+    url: "https://x.com/bcherny/status/2135821781680509089",
+    recommend: "16.7 万收藏的 14 条长串：Boris 已经把 95% 工作搬到 Projects 和云端，用定时 Routine 自动清死代码、修抖动测试，并强调“一定要派给你以为它还做不到的更大任务”。",
+    points: [
+      "<strong>全云端 + 自动模式：</strong>告别本地开十个终端窗口，云端长跑配合第二模型自动审批。",
+      "<strong>只说要什么，别当微管理保姆：</strong>像给同事派活一样给高层次目标，并用 `PRODUCT.md / DESIGN.md / SECURITY.md` 同步团队原则。",
+      "<strong>大胆试探模型上限：</strong>模型每隔两月跃迁一次，今天觉得“太难”的任务，试试把整块系统交给它；做不到就两个月后再试。"
+    ],
+    action: "把你每周最烦的 1 项例行维护工作（整理文档、清理冗余、定时巡检）改成自动 Routine。"
+  },
+  {
+    id: "c5", cat: "C", catName: "C 普通人AI工具箱", date: "2026-12-26", issue: "第05期精编PDF",
+    title: "常驻型 AI 智能体如何运转：斯坦福 CS146S 完整讲稿实录",
+    author: "Lee Robinson（SpaceX AI）· 宝玉整理", metrics: "649 赞 · 1,215 收藏 · 万字实录",
+    url: "https://x.com/dotey/status/2135489243652686265",
+    recommend: "超 1.2 万字硬核一线架构课：把“一切皆文件”、空闲即休眠虚拟机、Temporal 断点续跑、四道安全防线、提示词缓存预热与四层记忆彻底讲透。",
+    points: [
+      "<strong>一切皆电脑（纯文本状态）：</strong>画像、工作日志、技能与定时任务全存 Markdown 文件，人机都能直接读改搜。",
+      "<strong>六级成本阶梯：</strong>优先用已有上下文 → API 连接器 → 网页搜索 → 无障碍树 → 截图点击 → 最后才打扰人类。",
+      "<strong>把缓存未命中当 Bug 修：</strong>静态前缀纹丝不动 + 趁热缓存 10 分钟内后台提前压缩对话，大幅省 Token。",
+      "<strong>删掉旧产品原则：</strong>今天的模型是未来最差的样子，外壳越薄越容易顺着模型升级往前跑。"
+    ],
+    action: "设计自己的个人 AI 助手工作区时，严格分离“常驻画像（<4000字）”“按日日志”和“按需加载技能文件”。"
+  },
+  {
+    id: "c6", cat: "C", catName: "C 普通人AI工具箱", date: "2026-12-25", issue: "第04期导览卡",
+    title: "免费正版编程与 AI 学习书库总目录",
+    author: "EbookFoundation 开源社区", metrics: "404,304 Stars · CC-BY-4.0",
+    url: "https://github.com/EbookFoundation/free-programming-books",
+    recommend: "GitHub 最高星仓库之一（40.4 万星），含中文资源页与独立搜索站，想学 Python、数据分析或机器学习前先查这里的作者公开免费正版。",
+    points: [
+      "<strong>覆盖全形态：</strong>不仅有免费正版电子书，还收录交互式教程、在线课程、习题集与速查表。",
+      "<strong>中文友好：</strong>内置专门的中文资源目录页，英语弱也能零门槛起步。"
+    ],
+    action: "想买技术类纸质书或付费课前，先去官方检索站搜一遍有没有作者公开的免费正版教材。"
+  },
+  {
+    id: "c7", cat: "C", catName: "C 普通人AI工具箱", date: "2026-12-24", issue: "第03期双语PDF",
+    title: "如何把 AI 智能体用到炉火纯青（超越 99.9% 用户的七步法）",
+    author: "Greg Isenberg（@gregisenberg）", metrics: "30,471 赞 · 117,438 收藏",
+    url: "https://x.com/gregisenberg/status/2128546860163879229",
+    recommend: "11.7 万收藏、1313 万浏览的个人 AI 操作系统蓝图：同样用前沿大模型，拉开差距的不是提示词技巧，而是你围绕模型搭的记忆、品味、技能与评测文件。",
+    points: [
+      "<strong>像带新员工一样写 Brief：</strong>写清目标、背景、完成标准、避坑清单，末尾必加“动手前先问我最多 5 个不清楚的问题”。",
+      "<strong>搭建 `brain/` 纯文本外脑：</strong>包含 `me.md / voice.md / facts.md / taste.md`，文件永远比工具长寿。",
+      "<strong>用 0/1 评测（Evals）替代凭感觉：</strong>攒 20 个真实案例，换另一家模型当裁判打 PASS/FAIL，让 Agent 夜间自动优化技能文件。"
+    ],
+    action: "今天只做一件事：建一个 `brain/` 文件夹，口述 15 分钟让 AI 帮你整理出 `me.md`、`voice.md` 和 `taste.md`。"
+  },
+  {
+    id: "c8", cat: "C", catName: "C 普通人AI工具箱", date: "2026-12-24", issue: "第04期导览卡",
+    title: "微软官方 21 课生成式 AI 零基础系统入门课",
+    author: "Microsoft Cloud Advocates", metrics: "12.5 万+ Stars · MIT",
+    url: "https://github.com/microsoft/generative-ai-for-beginners",
+    recommend: "官方免费、结构极稳的 21 课地图：前 4 课完全不写代码就能吃透大模型原理与提示词，后段直通 RAG 与 AI Agent。",
+    points: [
+      "<strong>每课独立可跳读：</strong>配套图文讲解、短视频与 Python/TypeScript 实战代码。",
+      "<strong>重要更新提示：</strong>GitHub Models 已于 2026 年 7 月底退役，现统一改用 Microsoft Foundry Models 入口。"
+    ],
+    action: "非技术背景先精读第 01、03、04 课，1 小时建立完整的生成式 AI 认知框架。"
+  },
+  {
+    id: "c9", cat: "C", catName: "C 普通人AI工具箱", date: "2026-12-23", issue: "第02期双语PDF",
+    title: "重塑 Claude Code 最佳实践：从死磕提示词转向环境工程",
+    author: "Lydia Hallie / ClaudeDevs（Anthropic 官方）", metrics: "22,699 赞 · 50,814 收藏",
+    url: "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+    recommend: "5 万+ 收藏的 Anthropic 官方长文：详细拆解长时自主运行时代的四大支柱——精简指令、自动审批与沙箱、Stop Hook 强校验、多会话总控编排。",
+    points: [
+      "<strong>给 `CLAUDE.md` 瘦身：</strong>删掉全大写的 IMPORTANT/NEVER 和目录介绍，跑 `/doctor prompt-audit` 清理过时规则。",
+      "<strong>不可逆操作必须写进 Deny Rules：</strong>像读 `.env`、`git reset --hard`、直接合并 PR 必须由底座硬拦截，配合系统级沙箱防依赖泄密。",
+      "<strong>三权分立审 PR：</strong>全新子智能体找 Bug（配 `REVIEW.md` 限制吹毛求疵最多 5 条）→ 原会话修复 → 仓库分支保护与 CI 决定能否合并。"
+    ],
+    action: "立刻检查你常用项目的规则文件：把“绝对不能破的红线”从口头提示词升级为底座拦截规则或自动化校验脚本。"
+  },
+  {
+    id: "c10", cat: "C", catName: "C 普通人AI工具箱", date: "2026-12-23", issue: "第02期导览卡",
+    title: "开源场景提示词库与 31+ 章互动入门指南",
+    author: "prompts.chat（原 Awesome ChatGPT Prompts）", metrics: "180,585 Stars · CC0 / MIT",
+    url: "https://github.com/f/prompts.chat",
+    recommend: "18 万星开源提示词总库，按写作、办公、学习、生活场景直接分类，还附带 31+ 章免费互动提示词书。",
+    points: [
+      "<strong>零版权顾虑：</strong>提示词数据本身采用 CC0 1.0 公共领域许可，可自由改写沉淀为个人场景包。",
+      "<strong>使用提醒：</strong>社区投稿质量参差，挑出贴合自己工作的模板后务必实测微调，剔除浮夸角色扮演。"
+    ],
+    action: "按自己每周最高频的 3 个场景（如写大纲、润色、做表格）各挑 1 条改造进自己的常用技能库。"
+  }
+];
+
+const MODELS = [
+  { id: "M001", cat: "B", name: "禀赋效应与损失厌恶", desc: "一旦东西归你所有，大脑就会给它加上情感溢价，扔掉它的痛感远大于当初没买它的遗憾。", src: "Ep16《明明用不上，为什么就是舍不得扔》" },
+  { id: "M002", cat: "A", name: "理解差距 vs 部署差距", desc: "AI 能力按指数级狂飙，但人类传播与企业落地仍是线性的，中间的时间差就是普通人的套利窗口。", src: "Elad Gil《AI 10X》" },
+  { id: "M003", cat: "A", name: "软件奇点", desc: "当把想法做成可运行软件比写路线图还快时，瓶颈从写代码彻底转向定义问题与想象力。", src: "Boris Cherny《Software Singularity》" },
+  { id: "M004", cat: "A", name: "双前沿框架", desc: "造更强模型是第一前沿，把智能嵌进工作流、给普通人带来真实主体性的第二前沿才决定红利归谁。", src: "Satya Nadella《A Golden Age》" },
+  { id: "M005", cat: "A", name: "无许可杠杆", desc: "代码与媒体不需要别人批准就能在你睡觉时持续复制变现，是打破按小时卖命的唯一出路。", src: "Dan Koe / Naval" },
+  { id: "M006", cat: "A", name: "无许可学徒法", desc: "别发空泛推销私信，先免费替理想客户做出 10 份成品或公开拆解方案，直接递到对方面前。", src: "Dan Koe《2027 一人AI商业》" },
+  { id: "M007", cat: "B", name: "身份认同四象限（Marcia）", desc: "迷茫是卡在扩散、早闭或延缓（教程地狱）；只有“边造作品边学技能”才能进入身份获得态。", src: "Dan Koe《20岁迷茫指南》" },
+  { id: "M008", cat: "B", name: "分化与整合四原型", desc: "只整合不分化是螺丝钉，只分化不整合是穷艺术家，唯有既独特又服务他人的建造者能破局。", src: "Dan Koe《20岁迷茫指南》" },
+  { id: "M009", cat: "B", name: "1:1 议程反转", desc: "把一对一会议主导权交还对方（提前填 8 问看板），自己听 90%、说 10%，用提问建立高信任。", src: "Dave Kline《Run Excellent 1:1s》" },
+  { id: "M010", cat: "C", name: "从提示词转向环境工程", desc: "长时运行时代不靠敲全大写 IMPORTANT，而靠 Deny Rules、沙箱、Stop Hook 与独立审查。", src: "ClaudeDevs 官方最佳实践" },
+  { id: "M011", cat: "C", name: "文件化外脑（Files Outlast Tools）", desc: "把偏好、品味、技能与评测全写成纯文本 Markdown，模型怎么换代，你的个人资产永不过期。", src: "Greg Isenberg & 斯坦福 CS146S" },
+  { id: "M012", cat: "C", name: "瞬时软件与唯三护城河", desc: "当软件变成即说即有、用完即弃，通用工具会被 AI 吞噬，只剩网络效应、分发渠道与资本。", src: "Pieter Levels" }
+];
+
+const SOURCES = [
+  { name: "Elad Gil (@eladgil)", cat: "A", desc: "硅谷顶级投资人：AI 周期判断、估值与创业生死线", url: "https://x.com/eladgil" },
+  { name: "Satya Nadella (@satyanadella)", cat: "A", desc: "微软 CEO：技术史视角与企业级 AI 落地治理", url: "https://x.com/satyanadella" },
+  { name: "Sam Altman (@sama)", cat: "A", desc: "OpenAI CEO：前沿模型能力与监管风向", url: "https://x.com/sama" },
+  { name: "Dan Koe (@thedankoe)", cat: "A / B", desc: "一人商业模式、清晨深度工作与个人重塑", url: "https://x.com/thedankoe" },
+  { name: "Dave Kline (@dklineii)", cat: "B", desc: "前桥水高管：管理实战与高信任职场沟通", url: "https://x.com/dklineii" },
+  { name: "Boris Cherny (@bcherny)", cat: "A / C", desc: "Claude Code 创始人：软件奇点与一线 AI 编程流", url: "https://borischerny.com" },
+  { name: "ClaudeDevs / Lydia Hallie", cat: "C", desc: "Anthropic 官方工程博客：沙箱、Hook 与多会话编排", url: "https://claude.dev/blog/" },
+  { name: "Addy Osmani (@addyosmani)", cat: "C", desc: "Google Chrome 工程负责人：AI 协作与测试验收闭环", url: "https://x.com/addyosmani" },
+  { name: "Greg Isenberg (@gregisenberg)", cat: "C / A", desc: "AI Agent 外脑记忆、品味评测与创业点子", url: "https://x.com/gregisenberg" },
+  { name: "Pieter Levels (@levelsio)", cat: "C / A", desc: "顶级独立开发者：一人公司与软件终局判断", url: "https://x.com/levelsio" },
+  { name: "Stanford CS146S（宝玉整理）", cat: "C", desc: "SpaceX AI 工程师 Lee Robinson 常驻型智能体完整架构课", url: "https://x.com/dotey/status/2135489243652686265" },
+  { name: "awesome-selfhosted", cat: "A", desc: "35 万星可自建免费开源软件总表（替代月费订阅）", url: "https://github.com/awesome-selfhosted/awesome-selfhosted" },
+  { name: "ripienaar/free-for-dev", cat: "A", desc: "14.6 万星免费层云服务与 SaaS 总表", url: "https://github.com/ripienaar/free-for-dev" },
+  { name: "lukasz-madon/awesome-concepts", cat: "B", desc: "CC0 公共领域定律、原则与认知偏差大全", url: "https://github.com/lukasz-madon/awesome-concepts" },
+  { name: "public-apis/public-apis", cat: "C", desc: "44.6 万星免费公共数据 API 分类总表", url: "https://github.com/public-apis/public-apis" },
+  { name: "f/prompts.chat", cat: "C", desc: "18 万星开源提示词库与 31+ 章免费互动指南", url: "https://github.com/f/prompts.chat" },
+  { name: "microsoft/generative-ai-for-beginners", cat: "C", desc: "微软官方 21 课免费生成式 AI 入门课（MIT）", url: "https://github.com/microsoft/generative-ai-for-beginners" },
+  { name: "EbookFoundation/free-programming-books", cat: "C", desc: "40.4 万星全球最大免费正版编程书目导航", url: "https://github.com/EbookFoundation/free-programming-books" }
+];
+
+const COMICS = [{"code": "SB-001", "name": "规则网格", "desc": "所有面板大小接近、排列整齐，阅读顺序最稳定，适合日常和对白故事", "prompt": "漫画分镜。排版：规则网格，所有面板大小接近、排列整齐，阅读顺序最稳定，适合日常和对白故事。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-002", "name": "四格起承转合", "desc": "四个等格依次承担铺垫、发展、转折和包袱，适合短笑话", "prompt": "漫画分镜。排版：四格起承转合，四个等格依次承担铺垫、发展、转折和包袱，适合短笑话。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-003", "name": "大格 + 小格", "desc": "一个主画面占据大面积，其余小格补充过程、反应或细节", "prompt": "漫画分镜。排版：大格 + 小格，一个主画面占据大面积，其余小格补充过程、反应或细节。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-004", "name": "顶部大格开场", "desc": "用横跨页面的大面板建立场景和人物关系，下面再进入连续叙事", "prompt": "漫画分镜。排版：顶部大格开场，用横跨页面的大面板建立场景和人物关系，下面再进入连续叙事。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-005", "name": "底部大格收尾", "desc": "前面用小格推进，最后用大面板完成高潮、反转或情绪落点", "prompt": "漫画分镜。排版：底部大格收尾，前面用小格推进，最后用大面板完成高潮、反转或情绪落点。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-006", "name": "中央大格爆发", "desc": "页面中心设置最大面板，用于动作高潮或视觉核心", "prompt": "漫画分镜。排版：中央大格爆发，页面中心设置最大面板，用于动作高潮或视觉核心。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-007", "name": "对角切割", "desc": "面板沿斜线分割页面，适合速度、冲突、追逐和对峙", "prompt": "漫画分镜。排版：对角切割，面板沿斜线分割页面，适合速度、冲突、追逐和对峙。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-008", "name": "Z 字阅读", "desc": "视觉焦点沿左上→右上→左下→右下流动，阅读路径清晰", "prompt": "漫画分镜。排版：Z 字阅读，视觉焦点沿左上→右上→左下→右下流动，阅读路径清晰。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-009", "name": "S 型阅读", "desc": "人物与构图沿柔和曲线移动，适合轻快、浪漫或旅行叙事", "prompt": "漫画分镜。排版：S 型阅读，人物与构图沿柔和曲线移动，适合轻快、浪漫或旅行叙事。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-010", "name": "螺旋阅读", "desc": "面板和视线围绕中心旋转，逐步逼近核心事件", "prompt": "漫画分镜。排版：螺旋阅读，面板和视线围绕中心旋转，逐步逼近核心事件。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-011", "name": "放射型分镜", "desc": "多个面板向中心聚拢，适合爆发、揭示和强焦点事件", "prompt": "漫画分镜。排版：放射型分镜，多个面板向中心聚拢，适合爆发、揭示和强焦点事件。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-012", "name": "碎片面板", "desc": "画面像玻璃碎片般分割，适合混乱、战斗、记忆和心理冲击", "prompt": "漫画分镜。排版：碎片面板，画面像玻璃碎片般分割，适合混乱、战斗、记忆和心理冲击。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-013", "name": "破框构图", "desc": "人物、动作或特效越过面板边界，增强力量、速度和空间突破感", "prompt": "漫画分镜。排版：破框构图，人物、动作或特效越过面板边界，增强力量、速度和空间突破感。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-014", "name": "跨格人物", "desc": "同一人物身体横跨多个面板，使连续动作更流畅", "prompt": "漫画分镜。排版：跨格人物，同一人物身体横跨多个面板，使连续动作更流畅。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-015", "name": "跨格背景", "desc": "多个面板共享同一背景，人物在不同格中代表不同时间点", "prompt": "漫画分镜。排版：跨格背景，多个面板共享同一背景，人物在不同格中代表不同时间点。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-016", "name": "一镜到底", "desc": "整页实际上是同一完整空间，人物在画面不同位置连续出现", "prompt": "漫画分镜。排版：一镜到底，整页实际上是同一完整空间，人物在画面不同位置连续出现。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-017", "name": "电影胶片式", "desc": "面板像胶片帧连续排列，强调时间推进和电影感", "prompt": "漫画分镜。排版：电影胶片式，面板像胶片帧连续排列，强调时间推进和电影感。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-018", "name": "宽银幕横格", "desc": "大量使用横向宽格，适合动作、风景和电影式场面", "prompt": "漫画分镜。排版：宽银幕横格，大量使用横向宽格，适合动作、风景和电影式场面。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-019", "name": "竖向长格", "desc": "使用细长垂直面板，强调坠落、高楼、人物全身或纵向运动", "prompt": "漫画分镜。排版：竖向长格，使用细长垂直面板，强调坠落、高楼、人物全身或纵向运动。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-020", "name": "超窄反应格", "desc": "用极窄小格快速插入眼睛、嘴、手或表情反应，提升节奏", "prompt": "漫画分镜。排版：超窄反应格，用极窄小格快速插入眼睛、嘴、手或表情反应，提升节奏。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-021", "name": "眼睛特写链", "desc": "连续多个眼神特写形成对峙、犹豫或情绪升级", "prompt": "漫画分镜。排版：眼睛特写链，连续多个眼神特写形成对峙、犹豫或情绪升级。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-022", "name": "手部动作链", "desc": "连续用手、按钮、物品等局部特写推进关键动作", "prompt": "漫画分镜。排版：手部动作链，连续用手、按钮、物品等局部特写推进关键动作。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-023", "name": "由远到近", "desc": "远景→中景→近景→特写逐步逼近，让情绪和紧张感累积", "prompt": "漫画分镜。排版：由远到近，远景→中景→近景→特写逐步逼近，让情绪和紧张感累积。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-024", "name": "由近到远", "desc": "从极近特写逐渐拉远，用于揭晓环境真相或制造反差", "prompt": "漫画分镜。排版：由近到远，从极近特写逐渐拉远，用于揭晓环境真相或制造反差。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-025", "name": "正反打", "desc": "两个角色交替面对镜头出现，适合对话、争执和心理博弈", "prompt": "漫画分镜。排版：正反打，两个角色交替面对镜头出现，适合对话、争执和心理博弈。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-026", "name": "三连特写", "desc": "连续三个关键细节快速切换，例如眼睛→手指→按钮", "prompt": "漫画分镜。排版：三连特写，连续三个关键细节快速切换，例如眼睛→手指→按钮。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-027", "name": "动作分解", "desc": "把一个动作拆成起势、过程、接触、结果几个面板", "prompt": "漫画分镜。排版：动作分解，把一个动作拆成起势、过程、接触、结果几个面板。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-028", "name": "连续动作残影", "desc": "同一人物在单个或多个格子中重复出现，表现高速运动轨迹", "prompt": "漫画分镜。排版：连续动作残影，同一人物在单个或多个格子中重复出现，表现高速运动轨迹。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-029", "name": "静止重复", "desc": "连续几格几乎不变，只改变极小细节，适合尴尬、冷笑话和停顿", "prompt": "漫画分镜。排版：静止重复，连续几格几乎不变，只改变极小细节，适合尴尬、冷笑话和停顿。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-030", "name": "节奏骤停", "desc": "前面高速密集，突然切到大片留白或静态大格，制造反高潮", "prompt": "漫画分镜。排版：节奏骤停，前面高速密集，突然切到大片留白或静态大格，制造反高潮。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-031", "name": "爆发后留白", "desc": "强烈动作之后用空白和小人物收尾，放大荒诞或情绪余韵", "prompt": "漫画分镜。排版：爆发后留白，强烈动作之后用空白和小人物收尾，放大荒诞或情绪余韵。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-032", "name": "上下镜像", "desc": "上下两部分构图相似但内容反转，用于前后对比", "prompt": "漫画分镜。排版：上下镜像，上下两部分构图相似但内容反转，用于前后对比。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-033", "name": "左右对峙", "desc": "左右两方人物或势力分别占据页面两侧，中间形成视觉冲突", "prompt": "漫画分镜。排版：左右对峙，左右两方人物或势力分别占据页面两侧，中间形成视觉冲突。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-034", "name": "双线并行", "desc": "页面同时推进两组人物或两个地点，最终在同一点汇合", "prompt": "漫画分镜。排版：双线并行，页面同时推进两组人物或两个地点，最终在同一点汇合。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-035", "name": "交叉剪辑", "desc": "A事件与B事件交替出现，通过快速切换制造紧张或误会", "prompt": "漫画分镜。排版：交叉剪辑，A事件与B事件交替出现，通过快速切换制造紧张或误会。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-036", "name": "闪回嵌套", "desc": "主面板内嵌小格表现记忆、回忆或过去片段", "prompt": "漫画分镜。排版：闪回嵌套，主面板内嵌小格表现记忆、回忆或过去片段。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-037", "name": "想象嵌套", "desc": "现实画面中插入角色脑内幻想格，适合喜剧和主观叙事", "prompt": "漫画分镜。排版：想象嵌套，现实画面中插入角色脑内幻想格，适合喜剧和主观叙事。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-038", "name": "监控屏幕式", "desc": "页面由多个监控视角组成，适合悬疑、职场和观察型叙事", "prompt": "漫画分镜。排版：监控屏幕式，页面由多个监控视角组成，适合悬疑、职场和观察型叙事。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-039", "name": "手机聊天式", "desc": "现实场景与手机聊天界面交替或叠加，适合现代社交故事", "prompt": "漫画分镜。排版：手机聊天式，现实场景与手机聊天界面交替或叠加，适合现代社交故事。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-040", "name": "档案拼贴式", "desc": "照片、便签、文件、地图、漫画格混排，适合调查和设定展示", "prompt": "漫画分镜。排版：档案拼贴式，照片、便签、文件、地图、漫画格混排，适合调查和设定展示。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-041", "name": "杂志编辑式", "desc": "大标题、人物、说明文字和漫画格共同参与页面构成", "prompt": "漫画分镜。排版：杂志编辑式，大标题、人物、说明文字和漫画格共同参与页面构成。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-042", "name": "信息图漫画", "desc": "漫画分镜与图表、箭头、数据标签结合，适合知识或说明型故事", "prompt": "漫画分镜。排版：信息图漫画，漫画分镜与图表、箭头、数据标签结合，适合知识或说明型故事。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-043", "name": "地图路线式", "desc": "角色沿地图、道路或空间路径移动，读者顺着路线完成阅读", "prompt": "漫画分镜。排版：地图路线式，角色沿地图、道路或空间路径移动，读者顺着路线完成阅读。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-044", "name": "时间轴式", "desc": "按照早→中→晚或过去→现在→未来沿页面顺序推进", "prompt": "漫画分镜。排版：时间轴式，按照早→中→晚或过去→现在→未来沿页面顺序推进。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-045", "name": "时钟式", "desc": "面板围绕钟表、圆盘或时间刻度组织，适合一天或倒计时主题", "prompt": "漫画分镜。排版：时钟式，面板围绕钟表、圆盘或时间刻度组织，适合一天或倒计时主题。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-046", "name": "中心物件式", "desc": "咖啡机、手机、门、车辆等核心物件固定在中央，故事围绕它发生", "prompt": "漫画分镜。排版：中心物件式，咖啡机、手机、门、车辆等核心物件固定在中央，故事围绕它发生。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-047", "name": "中心人物式", "desc": "主角固定在页面视觉中心，其他事件和人物围绕其展开", "prompt": "漫画分镜。排版：中心人物式，主角固定在页面视觉中心，其他事件和人物围绕其展开。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-048", "name": "环形阅读", "desc": "面板首尾相接形成环形，适合循环故事或宿命结构", "prompt": "漫画分镜。排版：环形阅读，面板首尾相接形成环形，适合循环故事或宿命结构。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-049", "name": "上下坠落式", "desc": "阅读路径持续向下，强调坠落、追逐、楼层变化或失控感", "prompt": "漫画分镜。排版：上下坠落式，阅读路径持续向下，强调坠落、追逐、楼层变化或失控感。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-050", "name": "阶梯式", "desc": "面板像楼梯一样逐级排列，视觉上强化推进和升级", "prompt": "漫画分镜。排版：阶梯式，面板像楼梯一样逐级排列，视觉上强化推进和升级。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-051", "name": "波浪式", "desc": "面板边界和阅读路径呈波浪起伏，适合音乐、梦境和轻松故事", "prompt": "漫画分镜。排版：波浪式，面板边界和阅读路径呈波浪起伏，适合音乐、梦境和轻松故事。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-052", "name": "自由漂浮式", "desc": "面板不规则悬浮在页面上，通过人物视线和文字引导阅读", "prompt": "漫画分镜。排版：自由漂浮式，面板不规则悬浮在页面上，通过人物视线和文字引导阅读。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-053", "name": "无边框分镜", "desc": "取消传统面板边框，让人物、背景和留白直接构成阅读区域", "prompt": "漫画分镜。排版：无边框分镜，取消传统面板边框，让人物、背景和留白直接构成阅读区域。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-054", "name": "白场分镜", "desc": "大量空白分隔人物和对白，强调安静、尴尬、诗意或高级感", "prompt": "漫画分镜。排版：白场分镜，大量空白分隔人物和对白，强调安静、尴尬、诗意或高级感。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-055", "name": "满版冲击格", "desc": "单个画面直接铺满整页或几乎整页，用于高潮或视觉记忆点", "prompt": "漫画分镜。排版：满版冲击格，单个画面直接铺满整页或几乎整页，用于高潮或视觉记忆点。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-056", "name": "跨页式单页模拟", "desc": "用中央缝或对称布局模拟双页展开效果，制造大场面感", "prompt": "漫画分镜。排版：跨页式单页模拟，用中央缝或对称布局模拟双页展开效果，制造大场面感。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-057", "name": "海报式漫画", "desc": "以一个强主视觉为核心，周围嵌入若干小格补足故事", "prompt": "漫画分镜。排版：海报式漫画，以一个强主视觉为核心，周围嵌入若干小格补足故事。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-058", "name": "封面式叙事页", "desc": "像杂志封面一样先建立标题和主角，再用多个小格讲完整情节", "prompt": "漫画分镜。排版：封面式叙事页，像杂志封面一样先建立标题和主角，再用多个小格讲完整情节。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-059", "name": "舞台式分镜", "desc": "页面像固定舞台，人物从不同方向进出，空间不变而时间推进", "prompt": "漫画分镜。排版：舞台式分镜，页面像固定舞台，人物从不同方向进出，空间不变而时间推进。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-060", "name": "横卷式分镜", "desc": "仿长卷或横向连续场景，人物在同一环境中多次出现", "prompt": "漫画分镜。排版：横卷式分镜，仿长卷或横向连续场景，人物在同一环境中多次出现。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-061", "name": "竖卷式分镜", "desc": "仿纵向长卷，人物和事件沿上下空间持续展开", "prompt": "漫画分镜。排版：竖卷式分镜，仿纵向长卷，人物和事件沿上下空间持续展开。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-062", "name": "镜面反射式", "desc": "利用左右、上下或真实镜面形成双重画面和心理对照", "prompt": "漫画分镜。排版：镜面反射式，利用左右、上下或真实镜面形成双重画面和心理对照。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-063", "name": "窗口式分镜", "desc": "以窗户、门框、屏幕等现实结构天然形成画框和面板", "prompt": "漫画分镜。排版：窗口式分镜，以窗户、门框、屏幕等现实结构天然形成画框和面板。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-064", "name": "物件遮挡式", "desc": "前景物件作为天然分隔线，把页面切成多个叙事区域", "prompt": "漫画分镜。排版：物件遮挡式，前景物件作为天然分隔线，把页面切成多个叙事区域。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-065", "name": "文字主导式", "desc": "巨大标题或音效字本身成为页面骨架，人物与面板围绕文字布局", "prompt": "漫画分镜。排版：文字主导式，巨大标题或音效字本身成为页面骨架，人物与面板围绕文字布局。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-066", "name": "音效主导式", "desc": "巨大拟声词穿过多个面板，统一动作节奏和视觉方向", "prompt": "漫画分镜。排版：音效主导式，巨大拟声词穿过多个面板，统一动作节奏和视觉方向。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-067", "name": "色块主导式", "desc": "不同色块充当面板边界或情绪区域，比传统黑框更设计化", "prompt": "漫画分镜。排版：色块主导式，不同色块充当面板边界或情绪区域，比传统黑框更设计化。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-068", "name": "几何分割式", "desc": "使用圆形、三角形、多边形等非矩形面板构成页面", "prompt": "漫画分镜。排版：几何分割式，使用圆形、三角形、多边形等非矩形面板构成页面。让该分镜机制决定页面结构、阅读顺序、主次画格和镜头节奏；输出一张完整单页漫画页面，画格共同讲述连续情节，角色外观在各格保持一致。"}, {"code": "SB-069", "name": "上下两格生活漫画分镜", "desc": "采用竖版上下两格漫画布局，两格大小一致，纵向排列。整体背景色和文字区背景色一致。", "prompt": "采用竖版上下两格漫画布局，两格大小一致，纵向排列。整体背景色和文字区背景色一致。<br>每格都采用上图下文的结构，上方约80%的区域为完整的场景插画，下方约20%的区域为横向文字说明栏。<br>图片占满上方区域左右无边框，文字栏紧贴图片底部，使用浅色背景。文字左对齐，以阿拉伯数字编号开头。<br>上下两格之间用细横线分隔，保持统一的图片比例、文字栏高度和左右边距。每格表现一个独立的生活场景，整体布局简洁规整，不添加额外装饰。"}, {"code": "SB-070", "name": "上下四格生活漫画分镜", "desc": "采用竖版上下四格漫画布局，四格大小一致，纵向排列。整体背景色和文字区背景色一致。", "prompt": "采用竖版上下四格漫画布局，四格大小一致，纵向排列。整体背景色和文字区背景色一致。<br>每格都采用上图下文的结构，上方约80%的区域为完整的场景插画，下方约20%的区域为横向文字说明栏。<br>图片占满上方区域左右无边框，文字栏紧贴图片底部，使用浅色背景。文字左对齐，以阿拉伯数字编号开头。<br>上下四格之间用细横线分隔，保持统一的图片比例、文字栏高度和左右边距。每格表现一个独立的生活场景，整体布局简洁规整，不添加额外装饰。"}, {"code": "SB-071", "name": "上下三格生活漫画分镜", "desc": "采用竖版上下三格漫画布局，三格大小一致，纵向排列。整体背景色和文字区背景色一致。", "prompt": "采用竖版上下三格漫画布局，三格大小一致，纵向排列。整体背景色和文字区背景色一致。<br>每格都采用上图下文的结构，上方约80%的区域为完整的场景插画，下方约20%的区域为横向文字说明栏。<br>图片占满上方区域左右无边框，文字栏紧贴图片底部，使用浅色背景。文字左对齐，以阿拉伯数字编号开头。<br>上下三格之间用细横线分隔，保持统一的图片比例、文字栏高度和左右边距。每格表现一个独立的生活场景，整体布局简洁规整，不添加额外装饰。"}];
+
+let activeTab = "articles";
+let activeCat = "ALL";
+let query = "";
+
+const articleGrid = document.getElementById("articleGrid");
+const modelGrid = document.getElementById("modelGrid");
+const sourceBody = document.getElementById("sourceBody");
+const searchInput = document.getElementById("searchInput");
+
+function renderArticles() {
+  const q = query.trim().toLowerCase();
+  const list = ARTICLES.filter(a => {
+    const matchCat = activeCat === "ALL" || a.cat === activeCat;
+    const matchQ = !q || (a.title + a.author + a.recommend + a.points.join("")).toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  if (!list.length) {
+    articleGrid.innerHTML = '<div class="empty" style="grid-column:1/-1;">没有匹配的文章，换个关键词试试。</div>';
+    return;
+  }
+  articleGrid.innerHTML = list.map(a => `
+    <article class="card" tabindex="0" data-id="${a.id}">
+      <div class="card-top">
+        <span class="badge badge-${a.cat}">${a.catName}</span>
+        <span class="card-date">${a.date}</span>
+      </div>
+      <h2>${a.title}</h2>
+      <div class="card-author">${a.author}</div>
+      <p class="card-summary">${a.recommend}</p>
+      <div class="card-foot">
+        <span>${a.metrics}</span>
+        <span class="read-cta">立即阅读 →</span>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderModels() {
+  const q = query.trim().toLowerCase();
+  const list = MODELS.filter(m => !q || (m.name + m.desc + m.src).toLowerCase().includes(q));
+  modelGrid.innerHTML = list.length ? list.map(m => `
+    <div class="model-card">
+      <div class="card-top">
+        <span class="model-id">${m.id}</span>
+        <span class="badge badge-${m.cat}">${m.cat} 类模型</span>
+      </div>
+      <h3>${m.name}</h3>
+      <p>${m.desc}</p>
+      <div class="model-src">出处：${m.src}</div>
+    </div>
+  `).join("") : '<div class="empty" style="grid-column:1/-1;">没有匹配的思维模型。</div>';
+}
+
+function renderSources() {
+  const q = query.trim().toLowerCase();
+  const list = SOURCES.filter(s => !q || (s.name + s.desc + s.cat).toLowerCase().includes(q));
+  sourceBody.innerHTML = list.length ? list.map(s => `
+    <tr>
+      <td><strong>${s.name}</strong></td>
+      <td>${s.cat}</td>
+      <td>${s.desc}</td>
+      <td><a href="${s.url}" target="_blank" rel="noopener">打开入口 ↗</a></td>
+    </tr>
+  `).join("") : '<tr><td colspan="4" class="empty">没有匹配的信源。</td></tr>';
+}
+
+const comicGrid = document.getElementById("comicGrid");
+const modalComicSelect = document.getElementById("modalComicSelect");
+const modalComicDesc = document.getElementById("modalComicDesc");
+let currentArticle = null;
+
+function copyText(text, btn, doneLabel) {
+  const orig = btn.textContent;
+  const finish = () => {
+    btn.textContent = doneLabel || "已复制 ✓";
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(finish).catch(() => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      finish();
+    });
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    finish();
+  }
+}
+
+function renderComics() {
+  const q = query.trim().toLowerCase();
+  const list = COMICS.filter(c => !q || (c.code + " " + c.name + " " + c.desc + " " + c.prompt).toLowerCase().includes(q));
+  comicGrid.innerHTML = list.length ? list.map(c => `
+    <div class="comic-card">
+      <div class="comic-thumb-wrap" data-zoom-code="${c.code}" title="点击放大查看分镜示意图">
+        <img class="comic-thumb" src="assets/comic-storyboards/${c.code}.webp" alt="${c.code} ${c.name}" loading="lazy">
+      </div>
+      <div class="card-top">
+        <span class="model-id">${c.code}</span>
+        <span class="badge badge-A">漫画分镜</span>
+      </div>
+      <h3>${c.name}</h3>
+      <p>${c.desc}</p>
+      <button type="button" class="comic-copy-btn" data-code="${c.code}">复制分镜提示词</button>
+    </div>
+  `).join("") : '<div class="empty" style="grid-column:1/-1;">没有匹配的漫画分镜。</div>';
+}
+
+modalComicSelect.innerHTML = COMICS.map(c => `<option value="${c.code}">${c.code} · ${c.name}</option>`).join("");
+const modalComicThumb = document.getElementById("modalComicThumb");
+const comicLightbox = document.getElementById("comicLightbox");
+const lbImg = document.getElementById("lbImg");
+const lbTitle = document.getElementById("lbTitle");
+const lbDesc = document.getElementById("lbDesc");
+const lbCopyBtn = document.getElementById("lbCopyBtn");
+let activeLightboxComic = null;
+
+function openComicLightbox(code) {
+  const c = COMICS.find(x => x.code === code);
+  if (!c) return;
+  activeLightboxComic = c;
+  lbImg.src = `assets/comic-storyboards/${c.code}.webp`;
+  lbImg.alt = `${c.code} ${c.name}`;
+  lbTitle.textContent = `${c.code} · ${c.name}`;
+  lbDesc.textContent = c.desc;
+  comicLightbox.classList.add("open");
+}
+function closeComicLightbox() {
+  comicLightbox.classList.remove("open");
+}
+
+document.getElementById("lbClose").addEventListener("click", closeComicLightbox);
+comicLightbox.addEventListener("click", e => { if (e.target === comicLightbox) closeComicLightbox(); });
+lbCopyBtn.addEventListener("click", function() {
+  if (activeLightboxComic) copyText(`【${activeLightboxComic.code} · ${activeLightboxComic.name}】\n${activeLightboxComic.prompt}`, this, "已复制分镜 ✓");
+});
+modalComicThumb.addEventListener("click", () => openComicLightbox(modalComicSelect.value));
+
+function updateModalComicPreview() {
+  const c = COMICS.find(x => x.code === modalComicSelect.value) || COMICS[0];
+  modalComicThumb.src = `assets/comic-storyboards/${c.code}.webp`;
+  modalComicThumb.alt = `${c.code} ${c.name}`;
+  modalComicDesc.textContent = `叙事效果：${c.desc}（点左侧图可放大看细节）`;
+}
+modalComicSelect.addEventListener("change", updateModalComicPreview);
+updateModalComicPreview();
+
+comicGrid.addEventListener("click", e => {
+  const zoom = e.target.closest("[data-zoom-code]");
+  if (zoom) { openComicLightbox(zoom.dataset.zoomCode); return; }
+  const btn = e.target.closest(".comic-copy-btn");
+  if (!btn) return;
+  const c = COMICS.find(x => x.code === btn.dataset.code);
+  if (c) copyText(`【${c.code} · ${c.name}】\n${c.prompt}`, btn, "已复制分镜 ✓");
+});
+
+document.getElementById("randomComicBtn").addEventListener("click", () => {
+  const pick = COMICS[Math.floor(Math.random() * COMICS.length)];
+  modalComicSelect.value = pick.code;
+  updateModalComicPreview();
+});
+
+document.getElementById("copyArticleComicBtn").addEventListener("click", function() {
+  if (!currentArticle) return;
+  const c = COMICS.find(x => x.code === modalComicSelect.value) || COMICS[0];
+  const plainPoints = currentArticle.points.map((p, i) => `${i + 1}. ${p.replace(/<[^>]+>/g, "")}`).join("\n");
+  const fullPrompt = [
+    `请根据以下单篇文章内容，生成一张中文单页知识漫画：`,
+    `【文章标题】${currentArticle.title}`,
+    `【作者与出处】${currentArticle.author}`,
+    `【核心观点】`,
+    plainPoints,
+    `【行动启发】${currentArticle.action}`,
+    `【指定分镜编号】${c.code} · ${c.name}`,
+    `【分镜排版指令】${c.prompt}`,
+    `【文字要求】全部对白与标题使用简体中文，字迹清晰简洁、不堆砌长段文字，突出反差与核心金句。`
+  ].join("\n");
+  copyText(fullPrompt, this, "已复制单篇漫画提示词 ✓");
+});
+
+function renderAll() {
+  renderArticles();
+  renderModels();
+  renderSources();
+  renderComics();
+}
+
+// Modal logic
+const backdrop = document.getElementById("modalBackdrop");
+function openArticle(id) {
+  const a = ARTICLES.find(x => x.id === id);
+  if (!a) return;
+  currentArticle = a;
+  const badge = document.getElementById("modalBadge");
+  badge.className = "badge badge-" + a.cat;
+  badge.textContent = a.catName;
+  document.getElementById("modalTitle").textContent = a.title;
+  document.getElementById("modalMeta").textContent = `${a.author} · ${a.date} · ${a.metrics}`;
+  document.getElementById("modalRecommend").textContent = a.recommend;
+  document.getElementById("modalPoints").innerHTML = a.points.map(p => `<li>${p}</li>`).join("");
+  document.getElementById("modalAction").textContent = a.action;
+  document.getElementById("modalUrl").href = a.url;
+  document.getElementById("modalIssue").textContent = `已归档：${a.issue}`;
+  backdrop.classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.getElementById("closeModal").focus();
+}
+function closeArticle() {
+  backdrop.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+articleGrid.addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if (card) openArticle(card.dataset.id);
+});
+articleGrid.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") {
+    const card = e.target.closest(".card");
+    if (card) { e.preventDefault(); openArticle(card.dataset.id); }
+  }
+});
+document.getElementById("closeModal").addEventListener("click", closeArticle);
+backdrop.addEventListener("click", e => { if (e.target === backdrop) closeArticle(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (comicLightbox.classList.contains("open")) closeComicLightbox(); else closeArticle(); } });
+
+// Tabs & filters
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+    ["articles", "models", "sources", "comics"].forEach(t => {
+      document.getElementById("panel-" + t).classList.toggle("hidden", t !== activeTab);
+    });
+  });
+});
+
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    activeCat = chip.dataset.cat;
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === chip));
+    renderArticles();
+  });
+});
+
+searchInput.addEventListener("input", e => {
+  query = e.target.value;
+  renderAll();
+});
+
+renderAll();
+</script>
+</body>
+</html>

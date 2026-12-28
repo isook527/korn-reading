@@ -1,0 +1,8 @@
+{
+  "name": "换个脑子 · 中文精选阅读库",
+  "short_name": "换个脑子",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#FAF8F4"
+}
